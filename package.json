@@ -1,0 +1,12 @@
+{
+  "name": "creem-license-edge-proxy",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-dependency Cloudflare Worker proxy for Creem /v1/licenses/* (keeps x-api-key server-side, Lemon Squeezy form-urlencoded compatible).",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}
