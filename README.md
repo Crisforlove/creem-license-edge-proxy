@@ -2,13 +2,11 @@
 
 Zero-dependency **Cloudflare Worker** proxy for **Creem License Keys** (`/v1/licenses/activate`, `/validate`, `/deactivate`) with drop-in **Lemon Squeezy `application/x-www-form-urlencoded` compatibility**.
 
-## Why this exists (Lemon Squeezy Shutdown · March 31, 2027)
+## Do you need this?
 
-Lemon Squeezy closed new sign-ups on **November 16, 2026** and stops processing all payments on **March 31, 2027**.
+**Probably not.** Creem has client endpoints, `/v1/client/licenses/*`, that take the license key alone, so a desktop app or browser extension can call Creem directly. Turn on **Let apps check keys without an API key** for the product ([Creem docs](https://docs.creem.io/features/addons/licenses)). An earlier version of this README said a proxy was required. That was wrong.
 
-If you sell a **macOS app, Electron app, or Chrome MV3 extension**, you hit an immediate breaking change when moving to Creem:
-- **Lemon Squeezy** let client apps call `api.lemonsqueezy.com/v1/licenses/*` directly with no API key (`license_key`, `instance_name`).
-- **Creem** requires your secret `x-api-key` header on every `/v1/licenses/*` call. **Never embed `CREEM_API_KEY` in a desktop binary or browser extension.**
+Use this Worker if you want your own server in the path, for example to add rate limits, logging or extra checks. It calls Creem's server endpoints, `/v1/licenses/*`, which need your secret `x-api-key`. **Never embed `CREEM_API_KEY` in a desktop binary or browser extension.**
 
 This ~140-line Cloudflare Worker sits in front of Creem's License API:
 - Keeps `CREEM_API_KEY` strictly in Cloudflare Secrets.
